@@ -29,7 +29,11 @@ app_name = "catalog"
 urlpatterns = [
     path("", IndexView.as_view(), name="index"),
     path("projects/", ProjectListView.as_view(), name="projects"),
-    path("project/create/", ProjectCreateView.as_view(), name="project-create"),
+    path(
+        "project/create/",
+        ProjectCreateView.as_view(),
+        name="project-create",
+    ),
     path(
         "project/update/<int:pk>/",
         ProjectUpdateView.as_view(),
@@ -69,9 +73,21 @@ urlpatterns = [
     path("positions/", PositionListView.as_view(), name="positions"),
     path("tasks/", TaskListView.as_view(), name="tasks"),
     path("task/create/", TaskCreateView.as_view(), name="task-create"),
-    path("task/update/<int:pk>/", TaskUpdateView.as_view(), name="task-update"),
-    path("task/delete/<int:pk>/", TaskDeleteView.as_view(), name="task-delete"),
-    path("task/detail/<int:pk>/", TaskDetailView.as_view(), name="task-detail"),
+    path(
+        "task/update/<int:pk>/",
+        TaskUpdateView.as_view(),
+        name="task-update",
+    ),
+    path(
+        "task/delete/<int:pk>/",
+        TaskDeleteView.as_view(),
+        name="task-delete",
+    ),
+    path(
+        "task/detail/<int:pk>/",
+        TaskDetailView.as_view(),
+        name="task-detail",
+    ),
     path(
         "task-comment/<int:pk>/delete/",
         TaskCommentDeleteView.as_view(),

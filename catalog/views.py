@@ -60,7 +60,10 @@ class ProjectUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     def test_func(self):
         project = self.get_object()
-        return self.request.user == project.author or self.request.user.is_staff
+        return (
+            self.request.user == project.author
+            or self.request.user.is_staff
+        )
 
     def form_valid(self, form):
         messages.success(self.request, "Successfully updated your project.")
@@ -74,11 +77,14 @@ class ProjectDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         project = self.get_object()
-        return self.request.user == project.author or self.request.user.is_staff
+        return (
+            self.request.user == project.author
+            or self.request.user.is_staff
+        )
 
-    def delete(self, request, *args, **kwargs):
+    def form_valid(self, form):
         messages.success(self.request, "Project successfully deleted.")
-        return super().delete(request, *args, **kwargs)
+        return super().form_valid(form)
 
 
 class ProjectListView(LoginRequiredMixin, ListView):
@@ -112,13 +118,17 @@ class ProjectDetailView(LoginRequiredMixin, DetailView):
             ):
                 messages.error(
                     request,
-                    "You do not have permission to change this project's status.",
+                    "You do not have permission to change "
+                    "this project's status.",
                 )
                 return redirect("catalog:project-detail", pk=self.object.pk)
 
             self.object.status = new_status
             self.object.save()
-            messages.success(self.request, "Project status successfully updated.")
+            messages.success(
+                self.request,
+                "Project status successfully updated."
+            )
             return redirect("catalog:project-detail", pk=self.object.pk)
 
         return redirect("catalog:project-detail", pk=self.object.pk)
@@ -136,7 +146,10 @@ class DeveloperCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     success_url = reverse_lazy("catalog:developers")
 
     def test_func(self):
-        return self.request.user.is_staff or self.request.user.is_superuser
+        return (
+            self.request.user.is_staff
+            or self.request.user.is_superuser
+        )
 
     def form_valid(self, form):
         messages.success(self.request, "Successfully created a new developer.")
@@ -169,11 +182,14 @@ class DeveloperDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     success_url = reverse_lazy("catalog:developers")
 
     def test_func(self):
-        return self.request.user.is_staff or self.request.user.is_superuser
+        return (
+            self.request.user.is_staff
+            or self.request.user.is_superuser
+        )
 
-    def delete(self, request, *args, **kwargs):
+    def form_valid(self, form):
         messages.success(self.request, "Developer successfully deleted.")
-        return super().delete(request, *args, **kwargs)
+        return super().form_valid(form)
 
 
 class ProfileUpdateView(LoginRequiredMixin, UpdateView):
@@ -320,9 +336,9 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         task = self.get_object()
         return self.request.user == task.creator or self.request.user.is_staff
 
-    def delete(self, request, *args, **kwargs):
+    def form_valid(self, form):
         messages.success(self.request, "Successfully deleted your task.")
-        return super().delete(request, *args, **kwargs)
+        return super().form_valid(form)
 
 
 class TaskCommentDeleteView(LoginRequiredMixin, View):

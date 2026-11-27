@@ -112,7 +112,9 @@ class Task(models.Model):
                     previous["is_completed"] != self.is_completed
                 )
                 if status_changed and not completed_changed:
-                    self.is_completed = self.status == self.StatusChoices.DONE
+                    self.is_completed = (
+                        self.status == self.StatusChoices.DONE
+                    )
                 elif completed_changed and not status_changed:
                     if self.is_completed:
                         self.status = self.StatusChoices.DONE
