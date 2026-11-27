@@ -137,6 +137,7 @@ class ProjectDetailView(LoginRequiredMixin, DetailView):
 class DeveloperListView(LoginRequiredMixin, ListView):
     model = Developer
     template_name = "catalog/developer_list.html"
+    paginate_by = 10
 
 
 class DeveloperCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
@@ -209,6 +210,7 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
 class PositionListView(LoginRequiredMixin, ListView):
     model = Position
     template_name = "catalog/position_list.html"
+    paginate_by = 10
 
 
 class TaskListView(LoginRequiredMixin, ListView):
