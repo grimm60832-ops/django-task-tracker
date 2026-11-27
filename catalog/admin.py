@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from .models import Developer, Task, Position, Project, TaskComment
+from catalog.models import Developer, Position, Project, Task, TaskComment
 
 
 @admin.register(Developer)
@@ -17,8 +17,8 @@ class DeveloperAdmin(UserAdmin):
 
 @admin.register(TaskComment)
 class TaskCommentAdmin(admin.ModelAdmin):
-    list_display = ("task", "author", "created_at", "comment")  # какие поля показывать в таблице
-    list_filter = ("created_at", "author")                     # фильтры справа в админке
+    list_display = ("task", "author", "created_at", "comment")
+    list_filter = ("created_at", "author")
     search_fields = ("comment", "author__username")
 
 

@@ -1,22 +1,33 @@
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import get_user_model
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
 
-from catalog.models import Developer, TaskComment, Task
-
-User = get_user_model()
+from catalog.models import Developer, Task, TaskComment
 
 
-class RegistrationForm(UserCreationForm):
+class UserCreateForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
-        model = User
-        fields = ("username", "email",)
+        model = Developer
+        fields = (
+            "username",
+            "email",
+            "first_name",
+            "last_name",
+            "position",
+            "password1",
+            "password2",
+        )
 
 
 class DeveloperUpdateForm(forms.ModelForm):
     class Meta:
         model = Developer
-        fields = ("username", "first_name", "last_name", "position", "email",)
+        fields = (
+            "username",
+            "first_name",
+            "last_name",
+            "position",
+            "email",
+        )
 
 
 class TaskCommentForm(forms.ModelForm):
