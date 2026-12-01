@@ -1,0 +1,11 @@
+[flake8]
+max-line-length = 79
+exclude =
+    .venv,
+    .venv/*,
+    */migrations/*,
+    catalog/migrations/*,
+    __pycache__,
+    .git,
+    .idea
+inline-quotes = double
